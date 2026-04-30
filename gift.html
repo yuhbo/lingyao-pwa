@@ -9,56 +9,29 @@
     <meta name="theme-color" content="#ec4899">
 </head>
 <body>
-    <div class="app">
-        <header class="header-small">
+    <div class="app chat-app">
+        <header class="chat-header">
             <a href="/" class="back">←</a>
-            <h1 data-zh="送礼诊断" data-en="GiftGenie">送礼诊断</h1>
+            <div class="chat-title">
+                <h1 data-zh="送礼诊断" data-en="GiftGenie">送礼诊断</h1>
+                <span class="status">AI在线</span>
+            </div>
+            <button id="langBtn" class="btn-ghost small">EN / 中</button>
         </header>
 
-        <div class="lang-toggle">
-            <button id="langBtn" class="btn-ghost">EN / 中</button>
-        </div>
-
-        <main id="flow" class="flow">
-            <!-- 问题将通过JS动态插入 -->
+        <main id="chat" class="chat-messages">
+            <!-- Messages will be injected here -->
         </main>
+
+        <div id="input-area" class="input-area hidden">
+            <div class="quick-replies" id="quickReplies"></div>
+            <div class="typing" id="typing">AI正在思考...</div>
+        </div>
     </div>
 
     <script src="/app.js"></script>
     <script>
-        const giftQuestions = [
-            {
-                id: 'relation',
-                zh: { q: '你们是什么关系？', options: ['恋人/配偶', '父母', '朋友', '同事/领导', '孩子'] },
-                en: { q: 'What is your relationship?', options: ['Lover/Spouse', 'Parent', 'Friend', 'Colleague/Boss', 'Child'] }
-            },
-            {
-                id: 'closeness',
-                zh: { q: '亲密度如何？', options: ['每天联系', '每周联系', '偶尔联系', '很久没联系'] },
-                en: { q: 'How close are you?', options: ['Daily contact', 'Weekly', 'Occasionally', 'Rarely'] }
-            },
-            {
-                id: 'occasion',
-                zh: { q: '送礼场合？', options: ['生日', '节日（圣诞/春节等）', '纪念日', '感谢/道歉', '日常惊喜'] },
-                en: { q: 'What is the occasion?', options: ['Birthday', 'Holiday', 'Anniversary', 'Thank you/Apology', 'Just because'] }
-            },
-            {
-                id: 'hint',
-                zh: { q: 'TA最近提过想要什么或缺什么吗？', options: ['提过具体东西', '提过模糊需求', '没提过，但我观察到了', '完全不知道'] },
-                en: { q: 'Have they mentioned wanting anything?', options: ['Specific item', 'Vague hint', 'I observed a need', 'No idea'] }
-            },
-            {
-                id: 'budget',
-                zh: { q: '预算范围？', options: ['￥50以下 / <$10', '￥50-200 / $10-30', '￥200-500 / $30-70', '￥500+ / $70+'] },
-                en: { q: 'Budget range?', options: ['Under $10', '$10-30', '$30-70', '$70+'] }
-            },
-            {
-                id: 'personality',
-                zh: { q: 'TA的性格？', options: ['实用主义', '浪漫感性', '科技控', '注重体验', '极简主义'] },
-                en: { q: 'Their personality?', options: ['Practical', 'Romantic', 'Tech lover', 'Experience seeker', 'Minimalist'] }
-            }
-        ];
-        initFlow('gift', giftQuestions);
+        initChat('gift');
     </script>
 </body>
 </html>

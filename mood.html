@@ -9,51 +9,29 @@
     <meta name="theme-color" content="#6366f1">
 </head>
 <body>
-    <div class="app">
-        <header class="header-small">
+    <div class="app chat-app">
+        <header class="chat-header">
             <a href="/" class="back">←</a>
-            <h1 data-zh="情绪急救" data-en="MoodRescue">情绪急救</h1>
+            <div class="chat-title">
+                <h1 data-zh="情绪急救" data-en="MoodRescue">情绪急救</h1>
+                <span class="status">AI在线</span>
+            </div>
+            <button id="langBtn" class="btn-ghost small">EN / 中</button>
         </header>
 
-        <div class="lang-toggle">
-            <button id="langBtn" class="btn-ghost">EN / 中</button>
-        </div>
-
-        <main id="flow" class="flow">
-            <!-- 问题将通过JS动态插入 -->
+        <main id="chat" class="chat-messages">
+            <!-- Messages will be injected here -->
         </main>
+
+        <div id="input-area" class="input-area hidden">
+            <div class="quick-replies" id="quickReplies"></div>
+            <div class="typing" id="typing">AI正在思考...</div>
+        </div>
     </div>
 
     <script src="/app.js"></script>
     <script>
-        const moodQuestions = [
-            {
-                id: 'current',
-                zh: { q: '你现在感觉怎样？', options: ['焦虑不安', '低落沮丧', '愤怒烦躁', '疲惫无力', '迷茫困惑'] },
-                en: { q: 'How are you feeling right now?', options: ['Anxious', 'Depressed', 'Angry', 'Exhausted', 'Confused'] }
-            },
-            {
-                id: 'trigger',
-                zh: { q: '这种感觉最明显的触发点？', options: ['工作压力', '人际关系', '财务问题', '健康担忧', '未来不确定', '说不清楚'] },
-                en: { q: 'What triggered it most?', options: ['Work stress', 'Relationship', 'Money', 'Health', 'Uncertainty', 'Not sure'] }
-            },
-            {
-                id: 'duration',
-                zh: { q: '持续多久了？', options: ['几小时', '1-3天', '一周以上', '长期反复'] },
-                en: { q: 'How long has this lasted?', options: ['Few hours', '1-3 days', 'Over a week', 'On and off long-term'] }
-            },
-            {
-                id: 'severity',
-                zh: { q: '严重程度？', options: ['还能正常工作', '有点影响但能应付', '很难集中注意力', '几乎无法做事'] },
-                en: { q: 'Severity level?', options: ['Can still function', 'Affecting but manageable', 'Hard to focus', 'Can barely function'] }
-            },
-            {
-                id: 'support',
-                zh: { q: '你现在有可以倾诉的人吗？', options: ['有，随时能聊', '有，但不想麻烦TA', '没有，身边没人理解', '不想跟任何人说'] },
-                en: { q: 'Do you have someone to talk to?', options: ['Yes, anytime', 'Yes but reluctant', 'No one who understands', 'Prefer not to talk'] }
-            }
-        ];
-        initFlow('mood', moodQuestions);
+        initChat('mood');
     </script>
 </body>
 </html>
